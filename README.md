@@ -21,6 +21,8 @@ copy config.example.json config.json   # 然后按需填写邮箱等配置
 | 只测试解析、不联网 | `python iqiyi_home.py --dry-run` |
 | 不补采详情页 | `python iqiyi_home.py --no-detail` |
 | 忽略当天缓存重采详情 | `python iqiyi_home.py --refresh-details` |
+| 导入 MySQL | `python storage_mysql.py --init-db`（首次）/ `python storage_mysql.py` |
+| 只检查 MySQL 映射 | `python storage_mysql.py --dry-run` |
 
 完整一次约 **5~7 分钟**（首页约 20 秒 + 详情页约 70 条 × 3~5 秒）。
 
@@ -96,6 +98,27 @@ heat_index = 100 × (Σ wᵢ·normᵢ / Σ wᵢ) × 时间衰减 × 数据完整
 | detail.skip_modules | ["pca_recommend_short"] | 跳过补采的模块 |
 | notify.wecom_webhook | 空 | 企业微信群机器人地址；为空则只写日报文件 |
 | notify.top_n | 10 | 日报条数 |
+| database.enabled | false | 是否在采集后写入 MySQL |
+| database.host / port / user / password / database | 127.0.0.1 / 3306 / root / 空 / iqiyi_heat | MySQL 连接信息 |
+
+## 写入 MySQL
+
+1. 在 `config.json` 的 `database` 里填连接信息，并把 `enabled` 设为 `true`
+2. 首次建库建表：
+
+```bash
+python storage_mysql.py --init-db
+```
+
+3. 之后运行 `iqiyi_home.py` 会自动导库；也可以单独导入：
+
+```bash
+python storage_mysql.py                          # 导入最新 CSV
+python storage_mysql.py --csv output/xxx.csv     # 指定文件
+python storage_mysql.py --dry-run                # 只看字段映射和 SQL
+```
+
+表结构见 [`docs/schema.sql`](docs/schema.sql)。唯一键 `(platform, video_id, crawl_date)` 保证重复导入幂等，重跑不会产生重复行。
 
 ## 定时任务
 
@@ -151,6 +174,7 @@ config.example.json    配置模板
 iqiyi_home.py          首页批量采集 + 详情补采 + 指数 + 输出
 video_heat.py          单条 URL 抓取热度值（面试题模式）
 notify.py              日报生成 + 邮件 / 企业微信推送
+storage_mysql.py       CSV 导入 MySQL（建表、幂等 upsert）
 采集.bat               手动运行（结束后暂停）
 daily_collect.bat      定时任务用（无暂停，写 run.log）
 docs/                  方案、面试、运维、SQL

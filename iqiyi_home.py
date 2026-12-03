@@ -668,6 +668,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="使用 probe/api 下已保存的响应，不联网")
     ap.add_argument("--no-detail", action="store_true", help="不补采详情页")
     ap.add_argument("--refresh-details", action="store_true", help="忽略当天的详情页缓存，重新补采")
+    ap.add_argument("--no-db", action="store_true", help="本次不写 MySQL")
     args = ap.parse_args()
 
     cfg = json.loads((ROOT / args.config).read_text(encoding="utf-8"))
@@ -705,6 +706,18 @@ def main() -> int:
     csv_path, jsonl_path = write_outputs(records, cfg)
     print(f"CSV : {csv_path}")
     print(f"原始: {jsonl_path}")
+
+    db_cfg = cfg.get("database") or {}
+    if db_cfg.get("enabled") and not args.no_db:
+        try:
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0, str(ROOT))
+            from storage_mysql import import_csv
+            written = import_csv(csv_path, cfg)
+            print(f"MySQL: 已写入 {written} 条到 {db_cfg.get('database')}")
+        except Exception as exc:
+            # 数据库不可用不应该影响本地 CSV / 日报，这是运维上的降级设计
+            print(f"MySQL 写入失败（不影响本次采集）: {exc}", file=sys.stderr)
 
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
