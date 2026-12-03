@@ -1,0 +1,43 @@
+{
+  "platform": "iqiyi",
+  "homepage_url": "https://www.iqiyi.com/",
+  "target_count": 100,
+  "max_scrolls": 25,
+  "scroll_px": 1500,
+  "wait_ms": 1500,
+  "headless": true,
+  "user_data_dir": ".browser-profile",
+  "output_dir": "output",
+  "heat": {
+    "weights": {
+      "hot_score": 0.55,
+      "play_cnt": 0.2,
+      "rating": 0.15,
+      "rank": 0.1
+    },
+    "half_life_days": 14,
+    "recency_floor": 0.3
+  },
+  "detail": {
+    "enabled": true,
+    "timeout_ms": 3500,
+    "delay_ms": 400,
+    "max_items": 100,
+    "skip_modules": ["pca_recommend_short"]
+  },
+  "notify": {
+    "wecom_webhook": "",
+    "top_n": 10,
+    "email": {
+      "enabled": false,
+      "host": "smtp.qq.com",
+      "port": 465,
+      "use_ssl": true,
+      "username": "your-mail@qq.com",
+      "password": "",
+      "from_name": "爱奇艺热度日报",
+      "to_addrs": ["your-mail@qq.com"],
+      "subject_prefix": "爱奇艺首页热度日报"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# 本地配置，包含邮箱授权码，绝不提交
+config.json
+
+# Playwright 固定浏览器身份（Cookie / 设备 ID）
+.browser-profile/
+
+# 采集结果
+output/
+
+# 调试用页面样本和接口快照
+probe/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器 / AI 工具本地配置
+.vscode/
+.idea/
+.claude/
