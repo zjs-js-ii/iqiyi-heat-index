@@ -31,7 +31,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SCHEMA_PATH = ROOT / "docs" / "schema.sql"
+SCHEMA_PATH = ROOT / "schema.sql"
 
 try:
     import pymysql
@@ -81,7 +81,7 @@ INT_COLUMNS = {
 }
 FLOAT_COLUMNS = {"rating", "social_rating", "duration_min", "heat_index", "data_coverage"}
 
-# 与 docs/schema.sql 的列顺序保持一致；顺序固定，SQL 才能复用
+# 与 schema.sql 的列顺序保持一致；顺序固定，SQL 才能复用
 DB_COLUMNS = [
     "platform", "batch_id", "crawl_date", "crawl_time", "video_id",
     "title", "description", "page_url", "module",
@@ -208,7 +208,7 @@ def upsert_sql() -> str:
 
 
 def load_schema_statements() -> list[str]:
-    """读取 docs/schema.sql，去掉注释后按分号切分。"""
+    """读取 schema.sql，去掉注释后按分号切分。"""
     if not SCHEMA_PATH.exists():
         raise FileNotFoundError(f"找不到表结构文件: {SCHEMA_PATH}")
     lines = [

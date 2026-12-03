@@ -118,7 +118,7 @@ python storage_mysql.py --csv output/xxx.csv     # 指定文件
 python storage_mysql.py --dry-run                # 只看字段映射和 SQL
 ```
 
-表结构见 [`docs/schema.sql`](docs/schema.sql)。唯一键 `(platform, video_id, crawl_date)` 保证重复导入幂等，重跑不会产生重复行。
+表结构见 [`schema.sql`](schema.sql)。唯一键 `(platform, video_id, crawl_date)` 保证重复导入幂等，重跑不会产生重复行。
 
 ## 定时任务
 
@@ -161,10 +161,9 @@ python notify.py --test
 
 ## 文档
 
-- [`docs/面试讲解.md`](docs/面试讲解.md) — 方案、抓取思路、技术原理、面试追问
-- [`docs/岗位匹配.md`](docs/岗位匹配.md) — 针对运维/爬虫岗位的匹配分析与讲解顺序
-- [`docs/运维部署.md`](docs/运维部署.md) — VPS、systemd、代理池、MySQL 落库
-- [`docs/schema.sql`](docs/schema.sql) — MySQL 表结构
+- [`schema.sql`](schema.sql) — MySQL 表结构
+
+面试讲解、岗位匹配、运维部署等属于本地内部资料，不随仓库分发（已加入 `.gitignore`）。
 
 ## 文件结构
 
@@ -175,9 +174,10 @@ iqiyi_home.py          首页批量采集 + 详情补采 + 指数 + 输出
 video_heat.py          单条 URL 抓取热度值（面试题模式）
 notify.py              日报生成 + 邮件 / 企业微信推送
 storage_mysql.py       CSV 导入 MySQL（建表、幂等 upsert）
+schema.sql             MySQL 表结构
 采集.bat               手动运行（结束后暂停）
 daily_collect.bat      定时任务用（无暂停，写 run.log）
-docs/                  方案、面试、运维、SQL
+docs/                  本地面试资料（不提交）
 tools/                 一次性探测脚本（可删除）
 probe/                 探测样本（可删除，已 gitignore）
 output/                结果（已 gitignore）

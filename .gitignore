@@ -19,3 +19,6 @@ __pycache__/
 .vscode/
 .idea/
 .claude/
+
+# 本地面试资料，不公开
+docs/
