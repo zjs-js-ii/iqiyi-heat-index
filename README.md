@@ -86,6 +86,7 @@ heat_index = 100 × (Σ wᵢ·normᵢ / Σ wᵢ) × 时间衰减 × 数据完整
 | wait_ms | 1500 | 每次滚动等待毫秒 |
 | headless | true | 无头模式；调试时可改 false 看浏览器 |
 | user_data_dir | .browser-profile | 固定浏览器身份 |
+| proxy.server | 空 | 可选代理，如 `http://1.2.3.4:8080`，便于接代理池 |
 | heat.weights | 见上 | 指标权重 |
 | heat.half_life_days | 14 | 时间衰减半衰期 |
 | heat.recency_floor | 0.3 | 时间衰减下限 |
@@ -135,16 +136,26 @@ python notify.py --test
 
 所有渠道都没配置时，日报仍会生成在 `output/日报_YYYYMMDD.md` 和 `.html`。
 
+## 文档
+
+- [`docs/面试讲解.md`](docs/面试讲解.md) — 方案、抓取思路、技术原理、面试追问
+- [`docs/岗位匹配.md`](docs/岗位匹配.md) — 针对运维/爬虫岗位的匹配分析与讲解顺序
+- [`docs/运维部署.md`](docs/运维部署.md) — VPS、systemd、代理池、MySQL 落库
+- [`docs/schema.sql`](docs/schema.sql) — MySQL 表结构
+
 ## 文件结构
 
 ```
-config.json            配置文件
-iqiyi_home.py          采集 + 详情补采 + 指数 + 输出
-notify.py              日报生成 + 企业微信推送
+config.json            配置文件（含授权码，已 gitignore）
+config.example.json    配置模板
+iqiyi_home.py          首页批量采集 + 详情补采 + 指数 + 输出
+video_heat.py          单条 URL 抓取热度值（面试题模式）
+notify.py              日报生成 + 邮件 / 企业微信推送
 采集.bat               手动运行（结束后暂停）
 daily_collect.bat      定时任务用（无暂停，写 run.log）
+docs/                  方案、面试、运维、SQL
 tools/                 一次性探测脚本（可删除）
-probe/                 探测样本（可删除）
-output/                结果
-.browser-profile/      固定浏览器身份，勿删
+probe/                 探测样本（可删除，已 gitignore）
+output/                结果（已 gitignore）
+.browser-profile/      固定浏览器身份，勿删、勿提交
 ```

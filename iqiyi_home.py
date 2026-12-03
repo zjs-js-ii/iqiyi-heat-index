@@ -116,16 +116,32 @@ def extract_detail_from_page(page, timeout_ms: int = 3500) -> dict:
 # 采集
 # --------------------------------------------------------------------------
 def open_context(p, cfg: dict):
-    """打开浏览器上下文；配置了 user_data_dir 时复用固定身份。"""
+    """打开浏览器上下文；配置了 user_data_dir 时复用固定身份。
+
+    支持可选的代理配置，便于接 IP 代理池：
+        "proxy": {"server": "http://1.2.3.4:8080",
+                  "username": "user", "password": "pass"}
+    """
+    proxy_cfg = cfg.get("proxy") or {}
+    launch_kwargs: dict = {}
+    if proxy_cfg.get("server"):
+        proxy = {"server": proxy_cfg["server"]}
+        if proxy_cfg.get("username"):
+            proxy["username"] = proxy_cfg["username"]
+        if proxy_cfg.get("password"):
+            proxy["password"] = proxy_cfg["password"]
+        launch_kwargs["proxy"] = proxy
+
     if cfg.get("user_data_dir"):
         ctx = p.chromium.launch_persistent_context(
             str(ROOT / cfg["user_data_dir"]),
             headless=cfg.get("headless", True),
             user_agent=UA,
             viewport={"width": 1440, "height": 900},
+            **launch_kwargs,
         )
         return ctx, None
-    browser = p.chromium.launch(headless=cfg.get("headless", True))
+    browser = p.chromium.launch(headless=cfg.get("headless", True), **launch_kwargs)
     ctx = browser.new_context(user_agent=UA, viewport={"width": 1440, "height": 900})
     return ctx, browser
 

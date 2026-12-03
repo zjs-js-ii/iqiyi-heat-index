@@ -8,6 +8,11 @@
   "headless": true,
   "user_data_dir": ".browser-profile",
   "output_dir": "output",
+  "proxy": {
+    "server": "",
+    "username": "",
+    "password": ""
+  },
   "heat": {
     "weights": {
       "hot_score": 0.55,
